@@ -238,6 +238,18 @@ evil-winrm pass-the-hash → Administrator shell → full domain compromise
 - **The `backup` account is extremely dangerous if compromised.** Built-in backup operator privileges are functionally equivalent to Domain Admin because they allow replication/DCSync-style secret extraction.
 - **NTLM hashes are as good as passwords.** Once an NTLM hash is obtained, no cracking is required — it can be used directly to authenticate (pass-the-hash), which is why hash dumps must be treated with the same sensitivity as plaintext credentials.
 
+**Ouick Vulnerability Cheet Sheet**
+
+| Attack | What it abuses | Results |
+| :--- | :--- | :--- |
+| SMB null-session fingerprinting | Chatty SMB banner info | Got OS, hostname, domain name |
+| Kerberos user enumeration | Different Kerberos error codes | List of valid usernames |
+| AS-REP Roasting | Pre-auth disabled on an account | Crackable password hash |
+| Offline hash cracking | Weak password | Plaintext password (svc-admin) |
+| Credential leakage on SMB share | Base64 ≠ encryption | Second plaintext password (backup) |
+| DCSync | Excessive replication rights on `backup` | Every hash in the domain |
+| Pass-the-Hash | NTLM hash is usable without cracking | Administrator shell |
+
 ## 6. Flags Captured
 
 | Flag | Value | Source |
