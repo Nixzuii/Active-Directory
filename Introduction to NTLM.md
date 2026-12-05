@@ -4,3 +4,24 @@
 
 It lets a user prove their identity to a server without sending their password over the network. It does this with a challenge-response method, and uses the user's NTLM hash as the secret.
 > **Analogy**: Imagine a bouncer who gives you a random math problem. You solve it using a secret formula only you and the bouncer's boss know, and hand back the answer. The bouncer never learns your formula, but can confirm you have it.
+
+## NTLM Working Mechanism
+
+**NTLM** uses 3 messages, we will often see it described as a "3-way handshake":
+
+1. **Message 1 Negotiate:** The client says: *"I would like to login. Here is what I support."*
+2. **Message 2 Challenge:** The server replies with a random 8-byte number (the challenge): *"Prove yourself using this."*
+3. **Message 3 Authenticate:** The client encrypts the challenge using their NTLM hash and sends back the result (the response), along with their username and domain.
+4. **Verification:** The server doesn't have the user's hash, so it passes the username. challenge, and response to the domain controller (DC). The DC looks up the user's hash, does the calculation, and compares:
+   - **Match**: Access granted
+   - **No match**: Access denied
+
+```bash
+Client                    Server                   Domain Controller
+  |--- 1. "I want in" ----->|                              |
+  |<-- 2. Random challenge -|                              |
+  |--- 3. Response -------->|                              |
+  |                         |--- "Is this valid?" -------->|
+  |                         |<-- "Yes / No" ---------------|
+  |<-- Access granted/denied|                              |
+```
