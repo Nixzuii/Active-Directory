@@ -25,3 +25,14 @@ Client                    Server                   Domain Controller
   |                         |<-- "Yes / No" ---------------|
   |<-- Access granted/denied|                              |
 ```
+
+The key point is that the password never travels, and the challenge changes every time.
+
+## Why is NTLM needed?
+
+As we already know Kerberos has succeeded NTLM and now its is the default for every new Microsoft system. NTLM is still used even though it is depricated because Kerberos has requirements NTLM doesn't:
+
+| **Situation** | **Why NTLM is used** |
+| :--- | :--- |
+| Connecting via IP address (`\\192.168.1.7`) | Kerberos needs a proper hostname |
+| Workgroup computers (no domain) | No domain controller or Kerberos ticket system |
