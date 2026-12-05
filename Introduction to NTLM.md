@@ -49,3 +49,4 @@ NTLM was designed in a simpler era, and it has design weaknesses. Here are the m
 1. **The hash is the password (Pass-the-Hash)**: NTLM authentication only needs the hash, not the actual password. If an attacker steals a hash from memory or from a database, they can log in as that user without ever cracking it.
 2. **No server authentication**: In basic NTLM, the client proves itself to the server, but the server doesn't properly prove itself to the client. An attacker sitting in the middle can forward (relay) a victim's login to a different server and be treated as that victim.
 3. **Offline cracking**: If an attacker captures the challenge and response (the Net-NTLM data), they can guess passwords offline, trying millions of candidates until one produces the same response. Weak passwords fall quickly.
+4. **Weak cryptography**: The hash uses MD4 with no salt. Two users with the same password have the same hash,
