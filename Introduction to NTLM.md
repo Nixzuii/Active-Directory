@@ -36,3 +36,8 @@ As we already know Kerberos has succeeded NTLM and now its is the default for ev
 | :--- | :--- |
 | Connecting via IP address (`\\192.168.1.7`) | Kerberos needs a proper hostname |
 | Workgroup computers (no domain) | No domain controller or Kerberos ticket system |
+| DC unreachable | Kerberos needs to contact the DC for tickets |
+| Legacy apps/devices | Old software, printers, and scanners only know NTLM |
+| Kerberos failure | Windows falls back to NTLM automatically |
+
+Basically, NTLM is the fallback that works almost anywhere, and that's also why it's hard to get rid of.
